@@ -1,0 +1,43 @@
+:root {
+  --paper: #f4f8fc;
+  --line: #d3e1ee;
+  --surface: #fff;
+  --ink: #14284b;
+  --pen: #1f4fd8;
+  font: 112.5%/1.55 system-ui, sans-serif;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image: linear-gradient(var(--line) 1px, transparent 1px),
+                    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #0e1a2e; --line: #22344f; --surface: #17263f; --ink: #eef4fb; --pen: #8fb1ff; }
+}
+* { box-sizing: border-box; }
+body { max-width: 42rem; margin: 0 auto; padding: clamp(.6rem, 3vw, 2rem); overflow-wrap: anywhere; }
+header, nav, .brand { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; }
+header { margin-bottom: 1rem; justify-content: space-between; }
+.brand, h1, h2 { font-family: ui-rounded, 'SF Pro Rounded', system-ui, sans-serif; }
+.brand { color: inherit; font-weight: 750; font-size: 1.25rem; text-decoration: none; }
+a { color: var(--pen); text-underline-offset: .18em; text-decoration-thickness: .1em; }
+nav a { min-height: 44px; display: inline-grid; align-items: center; font-weight: 600; }
+nav [aria-current] { color: var(--ink); text-decoration: none; }
+:focus-visible { outline: 3px solid var(--pen); outline-offset: 3px; border-radius: 4px; }
+.skip { position: absolute; top: -8rem; background: var(--surface); padding: .5rem; }
+.skip:focus { top: .25rem; }
+main { background: var(--surface); border: 1px solid var(--line); padding: clamp(1rem, 5vw, 2.5rem); border-radius: 1rem; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(1.65rem, 5vw, 2.35rem); line-height: 1.15; text-wrap: balance; }
+h2 { font-size: 1.22rem; line-height: 1.25; text-wrap: pretty; }
+p { margin-top: .5rem; }
+section { margin-top: 1.25rem; border-top: 1px solid var(--line); padding-top: 1.25rem; }
+.key { list-style: none; padding: 0; margin: .75rem 0 0; }
+.key li { position: relative; padding-left: 2rem; margin-top: .65rem; }
+.key span { position: absolute; left: 0; top: .1rem; border: 2px solid var(--ink); width: 1.3rem; height: 1.3rem; }
+.practice::before { position: absolute; content: ""; inset: 45% 0; border-top: 2px solid; transform: rotate(-45deg); }
+.mastered { background: #ffd23f; color: #14284b; display: grid; place-content: center; font-weight: 700; }
+@media (prefers-contrast: more), (forced-colors: active) {
+  :root { background-image: none; }
+  section, main { border-color: var(--ink); }
+}
